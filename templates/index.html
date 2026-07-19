@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stepper Motor Controller</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Stepper Motor Controller</h1>
+
+    <section class="position-card">
+      <span class="label">Position</span>
+      <span id="degrees" class="value">0.00&deg;</span>
+      <span id="steps" class="sub">0 steps &middot; 0 rev</span>
+    </section>
+
+    <section class="controls">
+      <div class="row">
+        <label for="stepInput">Steps</label>
+        <input type="number" id="stepInput" value="200">
+      </div>
+      <div class="row">
+        <label for="speedInput">Speed (steps/sec)</label>
+        <input type="range" id="speedInput" min="50" max="2000" value="400">
+        <span id="speedValue">400</span>
+      </div>
+      <div class="row buttons">
+        <button onclick="move(-1)">&#9664; Reverse</button>
+        <button onclick="move(1)">Forward &#9654;</button>
+      </div>
+      <div class="row">
+        <button id="resetBtn" onclick="resetPosition()">Reset position to 0</button>
+      </div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
